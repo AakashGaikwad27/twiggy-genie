@@ -3,7 +3,7 @@ import secrets
 
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
-
+from app.services.preferences import normalize_allergens
 from app.database import get_db
 from app.models.user import User
 from app.schemas.auth import EvalTokenRequest
@@ -34,7 +34,7 @@ def generate_eval_token(
         city=request.city,
         address="Evaluation Address",
         diet=request.diet,
-        allergens=request.allergens,
+        allergens=normalize_allergens(request.allergens),
         budget=request.budget
     )
 

@@ -59,6 +59,8 @@ class TokenResponse(BaseModel):
     token_type: str = "bearer"
 
 
+
+
 class UserResponse(ProfileBase):
 
     model_config = ConfigDict(from_attributes=True)
@@ -74,3 +76,39 @@ class UserResponse(ProfileBase):
     latitude: float | None
 
     longitude: float | None
+
+class ProfileUpdateRequest(BaseModel):
+
+    name: str | None = Field(
+        default=None,
+        min_length=2,
+        max_length=100
+    )
+
+    city: CityType | None = None
+
+    address: str | None = Field(
+        default=None,
+        max_length=500
+    )
+
+    latitude: float | None = Field(
+        default=None,
+        ge=-90,
+        le=90
+    )
+
+    longitude: float | None = Field(
+        default=None,
+        ge=-180,
+        le=180
+    )
+
+    diet: DietType | None = None
+
+    allergens: list[str] | None = None
+
+    budget: int | None = Field(
+        default=None,
+        gt=0
+    )

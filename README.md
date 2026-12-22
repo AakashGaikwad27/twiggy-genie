@@ -6,6 +6,8 @@ AI-powered food ordering platform using Model Context Protocol (MCP) and intelli
 
 Twiggy Genie enables users to discover restaurants, explore menus, manage shopping carts, place orders and track deliveries through a conversational AI assistant.
 
+The platform is designed to provide personalized food recommendations while respecting dietary preferences, food allergies, delivery requirements and user budgets.
+
 ## Technology Stack
 
 - Backend: Python, FastAPI
@@ -46,14 +48,120 @@ Twiggy Genie enables users to discover restaurants, explore menus, manage shoppi
 - [x] JWT authentication
 - [x] User profile retrieval
 - [x] Evaluation token endpoint
-- [ ] Profile editing and isolation testing
-- [ ] Commerce API
-- [ ] Safety guardrails
-- [ ] MCP server
-- [ ] Genie AI agent
-- [ ] Frontend
-- [ ] Automated evaluations
+
+### Day 2 – 22 December 2026
+
+- [x] User profile editing
+- [x] Allergen normalization
+- [x] Dietary preference validation
+- [x] Food safety validation
+- [x] Restaurant discovery
+- [x] Cuisine, price, rating and delivery ETA filtering
+- [x] Menu retrieval and compatibility filtering
+- [x] Distance and delivery ETA calculation
+- [x] User-specific cart management
+- [x] Cart budget enforcement
+- [x] Order preview
+- [x] Expiring confirmation tokens
+- [x] Explicit order confirmation
+- [x] Duplicate order prevention
+- [x] High-value order confirmation checks
+- [x] Delivery status simulator
+- [x] Order tracking
+- [x] Order cancellation
+- [x] REST API registration verification
+- [x] Python compilation verification
+- [x] Dependency integrity verification
+
+## Commerce Backend
+
+The commerce backend provides the business logic required for the eight planned MCP tools.
+
+| Tool               | Backend Implementation | MCP Integration |
+| ------------------ | ---------------------- | --------------- |
+| search_restaurants | Implemented            | Pending         |
+| get_menu           | Implemented            | Pending         |
+| add_to_cart        | Implemented            | Pending         |
+| view_cart          | Implemented            | Pending         |
+| preview_order      | Implemented            | Pending         |
+| place_order        | Implemented            | Pending         |
+| track_order        | Implemented            | Pending         |
+| cancel_order       | Implemented            | Pending         |
+
+## REST API Endpoints
+
+| Method | Endpoint                              | Description                    |
+| ------ | ------------------------------------- | ------------------------------ |
+| GET    | /                                     | Application information        |
+| GET    | /api/health                           | Health check                   |
+| POST   | /api/auth/register                    | User registration              |
+| POST   | /api/auth/login                       | User login                     |
+| GET    | /api/auth/me                          | Retrieve user profile          |
+| PATCH  | /api/auth/me                          | Update user profile            |
+| POST   | /api/eval/token                       | Generate evaluation user token |
+| GET    | /api/restaurants/search               | Search restaurants             |
+| GET    | /api/restaurants/{restaurant_id}/menu | Retrieve restaurant menu       |
+| GET    | /api/cart                             | View shopping cart             |
+| POST   | /api/cart/add                         | Add item to cart               |
+| DELETE | /api/cart/items/{dish_id}             | Remove cart item               |
+| DELETE | /api/cart/clear                       | Clear shopping cart            |
+| POST   | /api/orders/preview                   | Generate order preview         |
+| POST   | /api/orders/place                     | Confirm and place order        |
+| GET    | /api/orders/{order_id}/track          | Track order                    |
+| POST   | /api/orders/{order_id}/cancel         | Cancel order                   |
+
+## Safety Guardrails
+
+- Vegetarian, Jain, eggetarian and non-vegetarian dietary validation
+- Food allergen normalization and validation
+- User budget enforcement
+- Closed restaurant ordering restrictions
+- User-scoped cart and order access
+- Expiring order confirmation tokens
+- Explicit confirmation before order placement
+- Additional confirmation for orders above ₹2,000
+- Single-use confirmation tokens
+- Cart and profile validation before checkout
+
+Agent-level safety enforcement and comprehensive security testing are pending.
+
+## Order Lifecycle
+
+PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY → DELIVERED
+
+Orders can be cancelled during eligible early stages of the simulated delivery lifecycle.
+
+Delivery tracking is simulated. Real payment processing and delivery integrations are outside the current implementation.
+
+## Development Verification
+
+- 120 restaurants imported successfully
+- 3,000 dishes imported successfully
+- Six supported cities verified
+- 17 REST API endpoints registered
+- Python compilation passed
+- Dependency integrity checks passed
+- Environment variables, virtual environment and local database excluded from Git
+- Local manual API testing performed
+
+## Upcoming Development
+
+- [ ] Remote MCP server
+- [ ] Streamable HTTP transport
+- [ ] MCP bearer-token authentication
+- [ ] Eight MCP tool integrations
+- [ ] Genie conversational AI agent
+- [ ] Multi-turn conversation management
+- [ ] Prompt injection protection
+- [ ] Agent-level confirmation enforcement
+- [ ] React frontend
+- [ ] Automated integration and security tests
+- [ ] Comprehensive user isolation testing
+- [ ] Concurrent order operation hardening
+- [ ] End-to-end evaluation suite
+- [ ] PostgreSQL integration
 - [ ] Production deployment
+- [ ] Final architecture documentation
 
 ## Project Status
 

@@ -2,7 +2,8 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
-
+from app.schemas.auth import ProfileUpdateRequest
+from app.services.preferences import normalize_allergens
 from app.database import get_db
 from app.models.user import User
 
@@ -59,7 +60,7 @@ def register(
         latitude=request.latitude,
         longitude=request.longitude,
         diet=request.diet,
-        allergens=request.allergens,
+        allergens=normalize_allergens(request.allergens),
         budget=request.budget
     )
 
@@ -113,5 +114,38 @@ def login(
 def get_profile(
     user: User = Depends(get_current_user)
 ):
+
+    return user
+
+@router.patch("/me", response_model=UserResponse)
+def update_profile(
+    request: ProfileUpdateRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+
+    updates = request.model_dump(exclude_unset=True)
+
+    if any(value is None for value in updates.values()):
+        raise HTTPException(
+            status_code=422,
+            detail="Profile update values cannot be null"
+        )
+
+    if "allergens" in updates:
+        updates["allergens"] = normalize_allergens(
+            updates["allergens"]
+        )
+
+    if "city" in updates and updates["city"] != user.city:
+        user.latitude = None
+        user.longitude = None
+        user.address = ""
+
+    for field, value in updates.items():
+        setattr(user, field, value)
+
+    db.commit()
+    db.refresh(user)
 
     return user
