@@ -170,3 +170,56 @@ Under active development as part of the AI Engineer Build Challenge.
 ## Developer
 
 Aakash Gaikwad
+
+## MCP Server
+
+Twiggy Genie exposes an authenticated Streamable HTTP
+MCP endpoint at `/mcp`.
+
+### Technology
+
+- MCP Python SDK 2.4.0
+- Streamable HTTP transport
+- Stateless HTTP communication
+- JWT Bearer authentication
+- User-scoped commerce operations
+
+### Available MCP Tools
+
+| Tool               | Purpose                                 |
+| ------------------ | --------------------------------------- |
+| search_restaurants | Discover compatible restaurants         |
+| get_menu           | Retrieve restaurant menus               |
+| add_to_cart        | Add dishes with safety validation       |
+| view_cart          | Retrieve the current user's cart        |
+| preview_order      | Generate an expiring order confirmation |
+| place_order        | Place an explicitly confirmed order     |
+| track_order        | Retrieve simulated delivery status      |
+| cancel_order       | Cancel eligible orders                  |
+
+### Local MCP Endpoint
+
+http://127.0.0.1:8000/mcp
+
+### Integration Testing
+
+Start the backend:
+
+    python -m uvicorn app.main:app --port 8000
+
+From the backend directory, execute:
+
+    python tests/test_mcp_flow.py
+
+The integration script covers authentication, tool
+discovery, restaurant search, menu retrieval, cart
+management, order confirmation, order placement,
+tracking, cancellation and cross-user isolation.
+
+### Known Limitations
+
+- Public deployment is pending.
+- Multi-turn cart editing requires additional support.
+- Human confirmation must be enforced by the Genie agent.
+- Production authentication configuration requires hardening.
+- Concurrent cart and order operations require further testing.

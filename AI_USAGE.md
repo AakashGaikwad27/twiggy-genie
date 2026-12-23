@@ -141,3 +141,37 @@ The developer is responsible for reviewing, integrating, testing and understandi
 AI-generated code is not assumed to be correct without verification. Test results, implementation limitations and pending features are documented transparently.
 
 This log will be updated throughout the development process.
+
+## Day 3 - MCP Server Development
+
+Date: 23 December 2026
+
+### AI Assistance
+
+- MCP SDK 2.4.0 compatibility analysis.
+- JWT token verifier implementation.
+- Authenticated user context management.
+- Implementation of eight mandatory commerce tools.
+- Streamable HTTP transport integration.
+- FastAPI lifecycle integration.
+- MCP client integration testing.
+- Debugging SDK stream unpacking differences.
+- Order lifecycle and user isolation test development.
+
+### Developer Contributions
+
+- Implemented and integrated generated code locally.
+- Inspected installed SDK interfaces.
+- Executed compilation and authentication checks.
+- Verified MCP tool registration.
+- Tested HTTP endpoints and authenticated communication.
+- Executed the complete MCP integration test script.
+
+### Pending Work
+
+- Genie conversational AI agent.
+- Application-controlled user confirmation.
+- Multi-turn cart modifications.
+- Frontend interface.
+- Evaluation benchmark.
+- Production deployment.
