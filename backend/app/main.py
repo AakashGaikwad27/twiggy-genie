@@ -2,16 +2,21 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
+
 from app.api.auth import router as auth_router
 from app.api.evaluation import router as evaluation_router
 from app.api.restaurants import router as restaurant_router
 from app.api.cart import router as cart_router
 from app.api.orders import router as order_router
 
+from app.mcp.transport import mcp_app, lifespan
+
+
 app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION,
-    description="AI-powered food ordering platform using MCP."
+    description="AI-powered food ordering platform using MCP.",
+    lifespan=lifespan
 )
 
 
@@ -49,3 +54,7 @@ def health_check():
         "service": "twiggy-commerce-api",
         "version": settings.APP_VERSION
     }
+
+
+# Mount MCP after all existing REST API routes.
+app.mount("/", mcp_app)
