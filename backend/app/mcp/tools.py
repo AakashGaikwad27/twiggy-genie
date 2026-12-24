@@ -1,4 +1,4 @@
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import Field, StrictBool
 
@@ -14,9 +14,10 @@ from app.services.menu_service import (
 )
 
 from app.services.cart_service import (
-    add_to_cart as add_to_cart_service,
     view_cart as view_cart_service
 )
+
+from app.services.cart_operations import manage_cart
 
 from app.services.order_service import (
     preview_order as preview_order_service,
@@ -30,9 +31,8 @@ from app.services.order_service import (
     name="search_restaurants",
     description=(
         "Search restaurants in the authenticated user's city. "
-        "Automatically respect dietary preferences, allergens "
-        "and budget. Supports cuisine, price, rating, spice "
-        "level and delivery ETA filters."
+        "Respect dietary preferences, allergens and budget. "
+        "Supports cuisine, price, rating, spice and ETA filters."
     )
 )
 def search_restaurants(
@@ -72,10 +72,9 @@ def search_restaurants(
 @mcp.tool(
     name="get_menu",
     description=(
-        "Retrieve the menu of a restaurant. "
-        "By default, return only dishes compatible with "
-        "the authenticated user's diet, allergens and budget. "
-        "Incompatible dishes must not be recommended or ordered."
+        "Retrieve a restaurant menu. By default return "
+        "only dishes compatible with the user's diet, "
+        "allergens and budget."
     )
 )
 def get_menu(
@@ -100,28 +99,43 @@ def get_menu(
 @mcp.tool(
     name="add_to_cart",
     description=(
-        "Add a selected dish to the authenticated user's cart. "
-        "Use a valid dish ID obtained from restaurant search "
-        "or menu retrieval. "
-        "Automatically enforce dietary restrictions, allergens, "
-        "restaurant availability and total cart budget. "
-        "This operation does not place an order."
+        "Manage the authenticated user's shopping cart. "
+        "Supported operations: add, set_quantity, remove, clear. "
+        "Use add to increase an item's quantity. "
+        "Use set_quantity to replace its existing quantity. "
+        "Use remove to delete a selected dish. "
+        "Use clear to empty the entire cart. "
+        "Dish ID is required except for clear. "
+        "Never invent dish IDs. "
+        "Only modify the cart when the user requests it. "
+        "Dietary, allergen and budget restrictions are enforced. "
+        "This tool does not place an order."
     )
 )
 def add_to_cart(
     dish_id: Annotated[
         str, Field(min_length=1, max_length=36)
-    ],
+    ] | None = None,
+
     quantity: Annotated[
         int, Field(ge=1, le=20)
-    ] = 1
+    ] = 1,
+
+    operation: Literal[
+        "add",
+        "set_quantity",
+        "remove",
+        "clear"
+    ] = "add"
+
 ) -> dict:
 
     with authenticated_user_session() as (db, user):
 
-        return add_to_cart_service(
+        return manage_cart(
             db=db,
             user=user,
+            operation=operation,
             dish_id=dish_id,
             quantity=quantity
         )
@@ -130,9 +144,9 @@ def add_to_cart(
 @mcp.tool(
     name="view_cart",
     description=(
-        "Retrieve the authenticated user's current shopping cart. "
-        "Returns selected dishes, quantities, prices, total amount, "
-        "remaining budget, safety warnings and checkout eligibility."
+        "Retrieve the authenticated user's shopping cart, "
+        "including dishes, quantities, total amount, "
+        "remaining budget and checkout eligibility."
     )
 )
 def view_cart() -> dict:
@@ -148,13 +162,10 @@ def view_cart() -> dict:
 @mcp.tool(
     name="preview_order",
     description=(
-        "Generate an order preview for the authenticated user's cart. "
-        "Returns selected items, total price, delivery address, "
-        "estimated delivery time and an expiring confirmation ID. "
-        "This tool does not place an order. "
-        "Present the complete preview to the user and wait for "
-        "explicit confirmation before calling place_order. "
-        "If extra confirmation is required, ask the user again."
+        "Generate an order preview with items, total price, "
+        "delivery address, ETA and expiring confirmation ID. "
+        "Present the complete preview and wait for explicit "
+        "customer approval. This tool does not place an order."
     )
 )
 def preview_order() -> dict:
@@ -170,14 +181,10 @@ def preview_order() -> dict:
 @mcp.tool(
     name="place_order",
     description=(
-        "Place an order using a valid, unused confirmation ID "
-        "returned by preview_order. "
-        "Only call this tool after the user has explicitly approved "
-        "the current order preview. "
-        "Never assume confirmation or generate it yourself. "
-        "For orders requiring extra confirmation, obtain a separate "
-        "explicit approval from the user. "
-        "Expired, reused or invalid confirmation IDs are rejected."
+        "Place an order using a valid unused confirmation ID. "
+        "Requires explicit customer approval after preview. "
+        "High-value orders require separate extra approval. "
+        "Never invent or reuse confirmation IDs."
     )
 )
 def place_order(
@@ -202,12 +209,9 @@ def place_order(
 @mcp.tool(
     name="track_order",
     description=(
-        "Track an existing order belonging to the authenticated user. "
-        "Returns the current delivery status, ordered items, "
-        "total amount, estimated delivery time, delivery timeline "
-        "and cancellation eligibility. "
-        "Use the order ID returned by place_order. "
-        "Never invent an order ID."
+        "Track an order belonging to the authenticated user. "
+        "Returns status, items, total amount, delivery timeline "
+        "and cancellation eligibility. Never invent order IDs."
     )
 )
 def track_order(
@@ -228,13 +232,9 @@ def track_order(
 @mcp.tool(
     name="cancel_order",
     description=(
-        "Cancel an existing order belonging to the authenticated user. "
-        "Only call this tool when the user explicitly requests "
-        "cancellation of the specified order. "
-        "Cancellation is permitted only during eligible early "
-        "order stages. "
-        "Delivered, preparing, out-for-delivery and previously "
-        "cancelled orders cannot be cancelled."
+        "Cancel an order belonging to the authenticated user. "
+        "Only when explicitly requested by the user. "
+        "Cancellation is allowed only during eligible early stages."
     )
 )
 def cancel_order(

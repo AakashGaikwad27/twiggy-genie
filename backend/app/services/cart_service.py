@@ -13,6 +13,69 @@ from app.services.food_safety import (
     get_allergen_conflicts
 )
 
+def set_cart_quantity(
+    db: Session,
+    user: User,
+    dish_id: str,
+    quantity: int
+):
+
+    if quantity < 1 or quantity > 20:
+        raise HTTPException(
+            status_code=400,
+            detail="Quantity must be between 1 and 20"
+        )
+
+    cart = get_cart(db, user)
+
+    if not cart:
+        raise HTTPException(
+            status_code=404,
+            detail="Cart not found"
+        )
+
+    item = db.scalar(
+        select(CartItem).where(
+            CartItem.cart_id == cart.id,
+            CartItem.dish_id == dish_id
+        )
+    )
+
+    if not item:
+        raise HTTPException(
+            status_code=404,
+            detail="Item not found in cart"
+        )
+
+    dish = db.get(Dish, dish_id)
+
+    if not dish:
+        raise HTTPException(
+            status_code=404,
+            detail="Dish not found"
+        )
+
+    if quantity == item.quantity:
+        return view_cart(db, user)
+
+    # Allow reductions even when the cart has warnings.
+    if quantity < item.quantity:
+
+        item.quantity = quantity
+
+        db.commit()
+
+        return view_cart(db, user)
+
+    # Reuse existing safety validations for increases.
+    additional_quantity = quantity - item.quantity
+
+    return add_to_cart(
+        db=db,
+        user=user,
+        dish_id=dish_id,
+        quantity=additional_quantity
+    )
 
 def get_cart(db: Session, user: User):
 
