@@ -1,15 +1,19 @@
 import json
 
 from contextlib import asynccontextmanager
+import os
 
 import httpx2
-
+import os
 from google.genai import types
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 
 
-MCP_URL = "http://127.0.0.1:8000/mcp"
+MCP_URL = os.getenv(
+    "MCP_SERVER_URL",
+    "http://127.0.0.1:8000/mcp"
+)
 
 
 EXPECTED_TOOLS = {
