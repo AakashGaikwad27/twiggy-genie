@@ -25,6 +25,10 @@ from app.agent.pending_confirmation import (
     pending_confirmations
 )
 
+from app.agent.checkout_state import (
+    get_checkout_state
+)
+
 from app.agent.request_guard import (
     request_guard,
     ChatBusyError
@@ -110,11 +114,26 @@ async def chat(
 
         async with request_guard.acquire(user.id):
 
+            # Remove expired or invalid pending checkout
+            # before processing the next user message.
+
+            get_checkout_state(
+                user_id=user.id,
+                conversation_id=request.conversation_id
+            )
+
             result = await run_genie(
                 message=request.message,
                 token=credentials.credentials,
                 conversation_id=request.conversation_id
             )
+
+            checkout = get_checkout_state(
+                user_id=user.id,
+                conversation_id=request.conversation_id
+            )
+
+            result["checkout"] = checkout
 
             return ChatResponse(**result)
 

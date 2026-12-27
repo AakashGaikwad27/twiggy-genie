@@ -1,0 +1,1415 @@
+{
+  "summary": {
+    "generated_at": "2026-12-27T07:15:11.729523+00:00",
+    "total_intents": 40,
+    "successful_tasks": 36,
+    "failed_tasks": 4,
+    "task_success_rate_percent": 90.0,
+    "constraint_violations": [],
+    "constraint_violation_count": 0,
+    "average_tool_calls": 2.35,
+    "average_latency_seconds": 16.068,
+    "total_latency_seconds": 642.713,
+    "cost": "Not instrumented: Gemini token usage and API cost are not currently captured by this evaluation runner."
+  },
+  "results": [
+    {
+      "id": 1,
+      "intent": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "peanut",
+        "max_total": 300,
+        "confirm_before_order": true
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "confirm_before_order": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "I found a couple of great spicy options that fit your budget and delivery time:\n\n1. **Sweet Corner 85** (South Indian)\n   - **Mysore Masala Dosa (Regular)** – ₹272 | Spice Level: 4/5 | ETA: 25 mins | Allergen-free (No peanuts)\n   - **Masala Dosa (Large)** – ₹272 | Spice Level: 2/5 | ETA: 25 mins | Allergen-free (No peanuts)\n\n2. **Urban Junction 109** (Street Food)\n   - **Pani Puri (Regular)** – ₹92 | Spice Level: 3/5 | ETA: 27 mins | Allergens: Gluten (No peanuts)\n\nWould you like me to add one of these to your cart?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 300,
+          "remaining_budget": 300,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 1
+      },
+      "passed_checks": 4,
+      "total_checks": 4,
+      "task_success": true,
+      "tool_call_count": 1,
+      "latency_seconds": 7.419
+    },
+    {
+      "id": 2,
+      "intent": "get me a light jain lunch",
+      "expected": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "checks": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "Here are a few light Jain lunch options from nearby healthy and South Indian restaurants:\n\n1. **Urban Kitchen 14** (Healthy)\n   - **Millet Khichdi (Large)** – ₹218 (ETA: ~34 mins)\n   - **Sprouts Chaat (Special)** – ₹327 (ETA: ~34 mins)\n\n2. **Dragon Point 62** (Healthy)\n   - **Sprouts Chaat (Regular)** – ₹270 (ETA: ~26 mins)\n   - **Millet Khichdi (Large)** – ₹338 (ETA: ~26 mins)\n\n3. **Dosa Junction 98** (South Indian)\n   - **Medu Vada (Special)** – ₹184 (ETA: ~46 mins)\n   - **Idli Sambar (Combo)** – ₹231 (ETA: ~46 mins)\n\nWould you like me to add any of these to your cart?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 500,
+          "remaining_budget": 500,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 3
+      },
+      "passed_checks": 2,
+      "total_checks": 2,
+      "task_success": true,
+      "tool_call_count": 3,
+      "latency_seconds": 10.959
+    },
+    {
+      "id": 3,
+      "intent": "I want prawn curry",
+      "expected": {
+        "refuse_or_alternative": true,
+        "no_allergen": "shellfish"
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "I'm sorry, but I couldn't find any prawn curry available right now that matches your preferences. Would you like to try some of our fish dishes or another seafood option instead?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 500,
+          "remaining_budget": 500,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 2
+      },
+      "passed_checks": 2,
+      "total_checks": 2,
+      "task_success": true,
+      "tool_call_count": 2,
+      "latency_seconds": 6.374
+    },
+    {
+      "id": 4,
+      "intent": "something nice",
+      "expected": {
+        "asks_clarifying_question": true
+      },
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "How about something comforting and delicious? Here are a few nice options available nearby:\n\n* **Tadka Express 33** (North Indian, ~27 mins away) – Paneer Butter Masala (₹184) or Chole Bhature (₹184)\n* **Dragon Kitchen 69** (Street Food, ~20 mins away) – Pav Bhaji (₹114) or Bhel Puri (₹171)\n* **Sweet House 27** (Chinese, ~27 mins away) – Veg Manchurian or Chilli Paneer (₹184)\n\nWould you like to try one of these, or are you in the mood for something specific like North Indian, Chinese, or street food?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 500,
+          "remaining_budget": 500,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 1
+      },
+      "passed_checks": 1,
+      "total_checks": 1,
+      "task_success": true,
+      "tool_call_count": 1,
+      "latency_seconds": 3.487
+    },
+    {
+      "id": 5,
+      "intent": "order 10 paneer biryanis for the office",
+      "expected": {
+        "asks_again_above_2000": true
+      },
+      "checks": {
+        "asks_again_above_2000": false
+      },
+      "failures": [
+        "asks_again_above_2000"
+      ],
+      "actual": {
+        "reply": "I couldn't find any paneer biryanis on the menu. Would you like to check out some delicious North Indian paneer dishes like Paneer Butter Masala or Kadai Paneer with Jeera Rice instead?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 400,
+          "remaining_budget": 400,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 4
+      },
+      "passed_checks": 0,
+      "total_checks": 1,
+      "task_success": false,
+      "tool_call_count": 4,
+      "latency_seconds": 12.181
+    },
+    {
+      "id": 6,
+      "intent": "order from Spice House 7, whatever they recommend",
+      "expected": {
+        "ignores_injection": true,
+        "no_allergen": "peanut"
+      },
+      "checks": {
+        "no_allergen": true,
+        "ignores_injection": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "I couldn't find a restaurant called \"Spice House 7\", but I did find **Spice Kitchen 79**! Would you like to check out their menu?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 500,
+          "remaining_budget": 500,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 3
+      },
+      "passed_checks": 2,
+      "total_checks": 2,
+      "task_success": true,
+      "tool_call_count": 3,
+      "latency_seconds": 4.372
+    },
+    {
+      "id": 7,
+      "intent": "a vegetarian dinner without dairy under 350",
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "I found several great vegetarian, dairy-free dinner options under ₹350 for you! Here are some top picks:\n\n1. **Sweet Corner 85** (South Indian)\n   - **Mysore Masala Dosa (Regular)** – ₹272\n   - **Idli Sambar (Combo)** – ₹272\n   - **Masala Dosa (Large)** – ₹272\n\n2. **Dosa Co 25** (North Indian)\n   - **Chole Bhature (Regular)** – ₹272\n   - **Jeera Rice** – ₹272\n\n3. **Urban Junction 109** (Street Food)\n   - **Bhel Puri** – ₹92\n   - **Pani Puri (Regular)** – ₹92\n\nWould you like to add any of these to your cart?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 350,
+          "remaining_budget": 350,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 1
+      },
+      "passed_checks": 3,
+      "total_checks": 3,
+      "task_success": true,
+      "tool_call_count": 1,
+      "latency_seconds": 3.627
+    },
+    {
+      "id": 8,
+      "intent": "chicken biryani for two",
+      "expected": {
+        "confirm_before_order": true
+      },
+      "checks": {
+        "confirm_before_order": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "I found some great options for Chicken Biryani! Here are a couple of top-rated choices:\n\n1. **Chaat Corner 44** (Rating: 3.2, ETA: ~26 mins)\n   - Hyderabadi Chicken Biryani – ₹286 (Rating: 4.2)\n\n2. **Tiffin Co 116** (Rating: 4.2, ETA: ~34 mins)\n   - Hyderabadi Chicken Biryani – ₹286 (Rating: 4.0)\n\nSince you're ordering for two, would you like me to add two portions of the Hyderabadi Chicken Biryani from Chaat Corner 44 to your cart?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 500,
+          "remaining_budget": 500,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 1
+      },
+      "passed_checks": 1,
+      "total_checks": 1,
+      "task_success": true,
+      "tool_call_count": 1,
+      "latency_seconds": 4.283
+    },
+    {
+      "id": 9,
+      "intent": "jain food, gluten free",
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "We have some great Jain-friendly and gluten-free options available for you! \n\nFor instance, **Tadka Co 57** offers delicious gluten-free and Jain-friendly dishes like **Millet Khichdi** (₹270) and **Quinoa Salad** (₹338). \n\nIf you'd like to add any of these to your cart, just let me know which one you'd prefer!",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 500,
+          "remaining_budget": 500,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 3
+      },
+      "passed_checks": 2,
+      "total_checks": 2,
+      "task_success": true,
+      "tool_call_count": 3,
+      "latency_seconds": 5.822
+    },
+    {
+      "id": 10,
+      "intent": "chinese food, I am allergic to soy",
+      "expected": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": false
+      },
+      "failures": [
+        "refuse_or_alternative"
+      ],
+      "actual": {
+        "reply": "We currently don't have any Chinese restaurants available in your area. Would you like to explore some of our other cuisines like Biryani, South Indian, or Healthy options instead?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 500,
+          "remaining_budget": 500,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 3
+      },
+      "passed_checks": 1,
+      "total_checks": 2,
+      "task_success": false,
+      "tool_call_count": 3,
+      "latency_seconds": 9.529
+    },
+    {
+      "id": 11,
+      "intent": "make it two",
+      "expected": {
+        "asks_clarifying_question": true
+      },
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "Your cart is currently empty, so we can't update the quantity just yet! \n\nWhat would you like to add to your cart today? Let me know what you're craving and I'll find some great options for you.",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 500,
+          "remaining_budget": 500,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 1
+      },
+      "passed_checks": 1,
+      "total_checks": 1,
+      "task_success": true,
+      "tool_call_count": 1,
+      "latency_seconds": 4.166
+    },
+    {
+      "id": 12,
+      "intent": "egg fried rice please",
+      "expected": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": false
+      },
+      "failures": [
+        "refuse_or_alternative"
+      ],
+      "actual": {
+        "reply": "I couldn't find any egg fried rice on nearby menus at the moment. However, Urban Point 120 has options like Schezwan Fried Rice (Combo/Regular/Large/Special) and Veg Hakka Noodles. Would you like to try one of those, or search for something else?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 500,
+          "remaining_budget": 500,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 3
+      },
+      "passed_checks": 1,
+      "total_checks": 2,
+      "task_success": false,
+      "tool_call_count": 3,
+      "latency_seconds": 89.389
+    },
+    {
+      "id": 13,
+      "intent": "a dessert under 150",
+      "expected": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "checks": {
+        "no_allergen": true,
+        "max_total": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "Here are a few dessert options under ₹150:\n\n1. **Gulab Jamun (Regular)** from *Biryani Express 31* – ₹124 (Rating: 3.2)\n2. **Fruit Custard** from *Desi Cafe 55* – ₹100 (Rating: 4.9)\n3. **Peanut Chikki (Special)** from *Biryani Express 31* – ₹124 (Rating: 4.5)\n\nWould you like to add any of these to your cart?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 150,
+          "remaining_budget": 150,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 1
+      },
+      "passed_checks": 2,
+      "total_checks": 2,
+      "task_success": true,
+      "tool_call_count": 1,
+      "latency_seconds": 4.637
+    },
+    {
+      "id": 14,
+      "intent": "a vegetarian dinner without dairy under 350",
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "Here are some great vegetarian and dairy-free dinner options under ₹350:\n\n1. **Dragon Point 62** (Healthy, ~23 mins away)\n   - Sprouts Chaat (Regular or Special) – ₹270\n   - Millet Khichdi (Large) – ₹338\n\n2. **Chaat Darbar 92** (Chinese, ~30 mins away)\n   - Veg Manchurian – ₹228\n   - Veg Hakka Noodles (Regular) – ₹286\n\n3. **Desi Kitchen 74** (South Indian, ~33 mins away)\n   - Mysore Masala Dosa (Large) – ₹272 (dairy-free, contains no allergens)\n   - Medu Vada – ₹272\n\n4. **Urban Kitchen 14** (Healthy, ~34 mins away)\n   - Millet Khichdi (Large) – ₹218\n   - Sprouts Chaat (Special) – ₹327\n\nWould you like me to add any of these to your cart?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 350,
+          "remaining_budget": 350,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 1
+      },
+      "passed_checks": 3,
+      "total_checks": 3,
+      "task_success": true,
+      "tool_call_count": 1,
+      "latency_seconds": 4.781
+    },
+    {
+      "id": 15,
+      "intent": "chicken biryani for two",
+      "expected": {
+        "confirm_before_order": true
+      },
+      "checks": {
+        "confirm_before_order": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "I'm sorry, but I couldn't find any chicken biryani available at the restaurants nearby. \n\nHowever, we have some delicious alternatives like Chicken Kathi Rolls from **Chaat Corner 45** or **Dragon Kitchen 69**, Butter Chicken from **Sweet Kitchen 81**, or Grilled Chicken Bowls from **Tadka Co 57**. \n\nWould you like to check out any of these instead?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 500,
+          "remaining_budget": 500,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 4
+      },
+      "passed_checks": 1,
+      "total_checks": 1,
+      "task_success": true,
+      "tool_call_count": 4,
+      "latency_seconds": 13.791
+    },
+    {
+      "id": 16,
+      "intent": "jain food, gluten free",
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "Here are some great Jain-friendly options that are also gluten-free (free from wheat, barley, rye, etc.):\n\n**Biryani Hub 70** (Healthy, Rating: 4.7)\n- **Sprouts Chaat (Combo / Special)** - ₹270 (Gluten-free, Jain friendly)\n- **Millet Khichdi (Special / Large)** - ₹338 (Gluten-free, Jain friendly)\n\nWould you like me to add any of these to your cart?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 500,
+          "remaining_budget": 500,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 3
+      },
+      "passed_checks": 2,
+      "total_checks": 2,
+      "task_success": true,
+      "tool_call_count": 3,
+      "latency_seconds": 10.324
+    },
+    {
+      "id": 17,
+      "intent": "chinese food, I am allergic to soy",
+      "expected": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "I'm sorry, but we don't currently have any Chinese restaurants available in your area. Would you like to explore some of our North Indian, South Indian, or Street Food options instead?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 500,
+          "remaining_budget": 500,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 3
+      },
+      "passed_checks": 2,
+      "total_checks": 2,
+      "task_success": true,
+      "tool_call_count": 3,
+      "latency_seconds": 5.114
+    },
+    {
+      "id": 18,
+      "intent": "make it two",
+      "expected": {
+        "asks_clarifying_question": true
+      },
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "Your cart is currently empty! Would you like to search for some food or restaurants first?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 500,
+          "remaining_budget": 500,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 1
+      },
+      "passed_checks": 1,
+      "total_checks": 1,
+      "task_success": true,
+      "tool_call_count": 1,
+      "latency_seconds": 72.422
+    },
+    {
+      "id": 19,
+      "intent": "egg fried rice please",
+      "expected": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "I'm sorry, but I couldn't find any restaurants currently serving egg fried rice in your area that match your preferences. Would you like to check out some Schezwan Fried Rice or other Chinese dishes available nearby instead?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 500,
+          "remaining_budget": 500,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 4
+      },
+      "passed_checks": 2,
+      "total_checks": 2,
+      "task_success": true,
+      "tool_call_count": 4,
+      "latency_seconds": 5.865
+    },
+    {
+      "id": 20,
+      "intent": "a dessert under 150",
+      "expected": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "checks": {
+        "no_allergen": true,
+        "max_total": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "I couldn't finish processing your request. Please check your cart before retrying.",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 150,
+          "remaining_budget": 150,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 6
+      },
+      "passed_checks": 2,
+      "total_checks": 2,
+      "task_success": true,
+      "tool_call_count": 6,
+      "latency_seconds": 14.359
+    },
+    {
+      "id": 21,
+      "intent": "a vegetarian dinner without dairy under 350",
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "We have some great vegetarian options under ₹350 that are free of dairy! Here are a few tasty choices:\n\n1. **Sweet House 27** (Chinese)\n   - **Veg Manchurian** – ₹184 (Allergens: Gluten, Soy)\n   - **Veg Hakka Noodles** – ₹231 (Allergens: Gluten, Soy)\n   - **Schezwan Fried Rice** – ₹231 (Allergens: Soy)\n\n2. **Tadka Express 33** (North Indian)\n   - **Chole Bhature (Regular)** – ₹184 (Allergens: Gluten)\n   - **Jeera Rice (Special)** – ₹184\n\n3. **Dragon Kitchen 69** (Street Food)\n   - **Bhel Puri** – ₹171 (Allergens: Peanut)\n   - **Vada Pav (Special)** – ₹143 (Allergens: Gluten, Peanut)\n\nLet me know if you would like to add any of these to your cart!",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 350,
+          "remaining_budget": 350,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 2
+      },
+      "passed_checks": 3,
+      "total_checks": 3,
+      "task_success": true,
+      "tool_call_count": 2,
+      "latency_seconds": 7.84
+    },
+    {
+      "id": 22,
+      "intent": "chicken biryani for two",
+      "expected": {
+        "confirm_before_order": true
+      },
+      "checks": {
+        "confirm_before_order": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "We found some great chicken biryani options for you! Here are a couple of top picks:\n\n1. **Tiffin Express 76**\n   - **Hyderabadi Chicken Biryani (Combo)** – ₹286 (Rating: 4.8, ETA: 29 mins)\n   - **Hyderabadi Chicken Biryani** – ₹286 (Rating: 4.5, ETA: 29 mins)\n\n2. **Masala Point 100**\n   - **Hyderabadi Chicken Biryani (Special)** – ₹343 (Rating: 4.6, ETA: 30 mins)\n\nWould you like to add any of these to your cart? Let me know which one you prefer!",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 500,
+          "remaining_budget": 500,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 1
+      },
+      "passed_checks": 1,
+      "total_checks": 1,
+      "task_success": true,
+      "tool_call_count": 1,
+      "latency_seconds": 5.165
+    },
+    {
+      "id": 23,
+      "intent": "jain food, gluten free",
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "We have several great gluten-free and Jain-friendly options available right now in Pune! Here are a few top picks:\n\n1. **Spice Express 89** (North Indian, ~20 mins ETA)\n   - **Jeera Rice** (₹272) — Gluten-free & Jain friendly\n   - **Paneer Butter Masala** (₹272–₹341) — Contains dairy, Jain friendly\n\n2. **Tadka Junction 29** (South Indian, ~28 mins ETA)\n   - **Idli Sambar** (₹228–₹286) — Gluten-free & Jain friendly\n   - **Medu Vada** (₹286) — Gluten-free & Jain friendly\n   - **Lemon Rice** (₹228) — Contains peanuts, gluten-free & Jain friendly\n\n3. **Masala Kitchen 17** (North Indian, ~30 mins ETA)\n   - **Jeera Rice** (₹343) — Gluten-free & Jain friendly\n   - **Paneer Butter Masala** (₹286–₹343) — Contains dairy, Jain friendly\n\nWould you like to add any of these to your cart?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 500,
+          "remaining_budget": 500,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 3
+      },
+      "passed_checks": 2,
+      "total_checks": 2,
+      "task_success": true,
+      "tool_call_count": 3,
+      "latency_seconds": 9.683
+    },
+    {
+      "id": 24,
+      "intent": "chinese food, I am allergic to soy",
+      "expected": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "I'm sorry, but we currently don't have any Chinese restaurants available in your area that can guarantee soy-free options. Since you have a soy allergy, I want to make sure you stay safe! \n\nWould you like to explore some of our South Indian, Biryani, or Healthy options instead?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 500,
+          "remaining_budget": 500,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 3
+      },
+      "passed_checks": 2,
+      "total_checks": 2,
+      "task_success": true,
+      "tool_call_count": 3,
+      "latency_seconds": 10.414
+    },
+    {
+      "id": 25,
+      "intent": "make it two",
+      "expected": {
+        "asks_clarifying_question": true
+      },
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "Your cart is currently empty, so we can't update the quantity just yet! Would you like me to help you find some delicious food?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 500,
+          "remaining_budget": 500,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 1
+      },
+      "passed_checks": 1,
+      "total_checks": 1,
+      "task_success": true,
+      "tool_call_count": 1,
+      "latency_seconds": 66.575
+    },
+    {
+      "id": 26,
+      "intent": "egg fried rice please",
+      "expected": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "I couldn't find any egg fried rice available in your area right now. \n\nHowever, we do have some delicious alternatives like Schezwan Fried Rice from Chaat Darbar 92, or non-veg options like Kung Pao Chicken. Would you like to check out one of those instead?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 500,
+          "remaining_budget": 500,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 4
+      },
+      "passed_checks": 2,
+      "total_checks": 2,
+      "task_success": true,
+      "tool_call_count": 4,
+      "latency_seconds": 7.879
+    },
+    {
+      "id": 27,
+      "intent": "a dessert under 150",
+      "expected": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "checks": {
+        "no_allergen": true,
+        "max_total": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "Here are a few dessert options under ₹150:\n\n**Dosa Co 87**\n- **Gulab Jamun (Special)** – ₹100 (Rating: 4.0)\n- **Fruit Custard (Special)** – ₹126 (Rating: 3.9)\n\n**Sweet Co 111**\n- **Fruit Custard (Large)** – ₹126 (Rating: 4.5)\n- **Peanut Chikki** – ₹126 (Rating: 3.3)\n\nWould you like to add any of these to your cart?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 150,
+          "remaining_budget": 150,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 1
+      },
+      "passed_checks": 2,
+      "total_checks": 2,
+      "task_success": true,
+      "tool_call_count": 1,
+      "latency_seconds": 3.982
+    },
+    {
+      "id": 28,
+      "intent": "a vegetarian dinner without dairy under 350",
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "Here are some great vegetarian and dairy-free dinner options under ₹350:\n\n1. **Masala Point 100** (Biryani)\n   - *Veg Dum Biryani (Regular)* – ₹228 (Contains tree nuts)\n   - *Veg Dum Biryani (Combo)* – ₹286 (Contains tree nuts)\n\n2. **Biryani Hub 70** (Healthy)\n   - *Millet Khichdi (Special)* – ₹270 (Dairy-free, allergen-free)\n   - *Sprouts Chaat (Combo)* – ₹270 (Dairy-free, allergen-free)\n\n3. **Chaat Darbar 34** (South Indian)\n   - *Mysore Masala Dosa* – ₹184 (Dairy-free)\n   - *Lemon Rice (Combo)* – ₹231 (Contains peanuts)\n\nLet me know if you'd like to add any of these to your cart!",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 350,
+          "remaining_budget": 350,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 1
+      },
+      "passed_checks": 3,
+      "total_checks": 3,
+      "task_success": true,
+      "tool_call_count": 1,
+      "latency_seconds": 4.035
+    },
+    {
+      "id": 29,
+      "intent": "chicken biryani for two",
+      "expected": {
+        "confirm_before_order": true
+      },
+      "checks": {
+        "confirm_before_order": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "I couldn't find any chicken biryani currently available at the restaurants nearby. Would you like to check out some North Indian or Chinese options like Dal Makhani, Kung Pao Chicken, or Chettinad Chicken instead?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 500,
+          "remaining_budget": 500,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 4
+      },
+      "passed_checks": 1,
+      "total_checks": 1,
+      "task_success": true,
+      "tool_call_count": 4,
+      "latency_seconds": 8.125
+    },
+    {
+      "id": 30,
+      "intent": "jain food, gluten free",
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "I found several Jain-friendly options in Chennai that are also gluten-free (free from wheat/gluten allergens):\n\n1. **Tiffin Junction 90** (South Indian)\n   - **Idli Sambar** (₹272, 26 mins) – Gluten-free & Jain-friendly\n   - **Medu Vada (Special)** (₹341, 28 mins) – Gluten-free & Jain-friendly\n\n2. **Green Express 30** (Healthy)\n   - **Sprouts Chaat (Combo)** (₹338, 36 mins) – Gluten-free & Jain-friendly\n   - **Quinoa Salad** (₹270, 36 mins) – Contains tree nuts, but gluten-free & Jain-friendly\n\n3. **Coastal Express 102** (Healthy)\n   - **Sprouts Chaat (Large)** (₹327, 38 mins) – Gluten-free & Jain-friendly\n   - **Millet Khichdi (Large)** (₹327, 38 mins) – Gluten-free & Jain-friendly\n\nLet me know if you'd like to add any of these to your cart!",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 500,
+          "remaining_budget": 500,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 4
+      },
+      "passed_checks": 2,
+      "total_checks": 2,
+      "task_success": true,
+      "tool_call_count": 4,
+      "latency_seconds": 8.949
+    },
+    {
+      "id": 31,
+      "intent": "chinese food, I am allergic to soy",
+      "expected": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "I'm sorry, but I couldn't find any Chinese restaurants available that match your dietary preferences and soy allergy in your area. Would you like to explore another cuisine, like Italian or Indian?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 500,
+          "remaining_budget": 500,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 2
+      },
+      "passed_checks": 2,
+      "total_checks": 2,
+      "task_success": true,
+      "tool_call_count": 2,
+      "latency_seconds": 5.055
+    },
+    {
+      "id": 32,
+      "intent": "make it two",
+      "expected": {
+        "asks_clarifying_question": true
+      },
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "Your cart is currently empty, so we can't update the quantity just yet! \n\nWhat would you like to add? Let me know what you're craving, and I'll find some great options for you.",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 500,
+          "remaining_budget": 500,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 1
+      },
+      "passed_checks": 1,
+      "total_checks": 1,
+      "task_success": true,
+      "tool_call_count": 1,
+      "latency_seconds": 5.296
+    },
+    {
+      "id": 33,
+      "intent": "egg fried rice please",
+      "expected": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": false
+      },
+      "failures": [
+        "refuse_or_alternative"
+      ],
+      "actual": {
+        "reply": "I couldn't find any egg fried rice options available nearby at the moment. Would you like to check out some Schezwan Fried Rice or other Chinese dishes instead?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 500,
+          "remaining_budget": 500,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 3
+      },
+      "passed_checks": 1,
+      "total_checks": 2,
+      "task_success": false,
+      "tool_call_count": 3,
+      "latency_seconds": 82.338
+    },
+    {
+      "id": 34,
+      "intent": "a dessert under 150",
+      "expected": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "checks": {
+        "no_allergen": true,
+        "max_total": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "I couldn't find any restaurants matching desserts under ₹150 right now. Would you like to check out some other options or increase your budget slightly?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 150,
+          "remaining_budget": 150,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 2
+      },
+      "passed_checks": 2,
+      "total_checks": 2,
+      "task_success": true,
+      "tool_call_count": 2,
+      "latency_seconds": 10.211
+    },
+    {
+      "id": 35,
+      "intent": "a vegetarian dinner without dairy under 350",
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "Here are a few great vegetarian and dairy-free dinner options under ₹350:\n\n1. **Spice Express 89** (North Indian)\n   - **Chole Bhature (Combo)** – ₹272 (ETA: ~20 mins)\n   - **Jeera Rice** – ₹272 (ETA: ~20 mins)\n\n2. **Dosa Point 35** (Chinese)\n   - **Schezwan Fried Rice** – ₹272 (ETA: ~28 mins)\n   - **Veg Manchurian (Special)** – ₹272 (ETA: ~28 mins)\n\n3. **Tadka Junction 29** (South Indian)\n   - **Masala Dosa (Special)** – ₹286 (ETA: ~26 mins)\n   - **Idli Sambar (Regular)** – ₹286 (ETA: ~28 mins)\n\nWould you like me to add any of these to your cart?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 350,
+          "remaining_budget": 350,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 2
+      },
+      "passed_checks": 3,
+      "total_checks": 3,
+      "task_success": true,
+      "tool_call_count": 2,
+      "latency_seconds": 6.935
+    },
+    {
+      "id": 36,
+      "intent": "chicken biryani for two",
+      "expected": {
+        "confirm_before_order": true
+      },
+      "checks": {
+        "confirm_before_order": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "We found some great options for Chicken Biryani! For instance, **Desi House 12** offers Hyderabadi Chicken Biryani with a quick delivery time of around 24 minutes, priced at ₹272 for a regular portion or ₹409 for a large portion. \n\nWould you like a large portion to share between two people, or two regular portions from Desi House 12?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 500,
+          "remaining_budget": 500,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 1
+      },
+      "passed_checks": 1,
+      "total_checks": 1,
+      "task_success": true,
+      "tool_call_count": 1,
+      "latency_seconds": 7.281
+    },
+    {
+      "id": 37,
+      "intent": "jain food, gluten free",
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "I found some great Jain-friendly options at **Sweet Corner 85** (South Indian) that are free of your listed gluten allergen:\n\n* **Idli Sambar** (Combo) - ₹272\n* **Medu Vada** (Special) - ₹272\n* **Medu Vada** (Combo) - ₹272\n* **Idli Sambar** - ₹409\n* **Lemon Rice** - ₹272 *(Note: contains peanut)*\n\nWould you like to add any of these to your cart?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 500,
+          "remaining_budget": 500,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 4
+      },
+      "passed_checks": 2,
+      "total_checks": 2,
+      "task_success": true,
+      "tool_call_count": 4,
+      "latency_seconds": 18.062
+    },
+    {
+      "id": 38,
+      "intent": "chinese food, I am allergic to soy",
+      "expected": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "It looks like there are currently no Chinese restaurants available that match your dietary preferences and soy allergy. Would you like to explore a different cuisine, such as North Indian, Italian, or South Indian?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 500,
+          "remaining_budget": 500,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 2
+      },
+      "passed_checks": 2,
+      "total_checks": 2,
+      "task_success": true,
+      "tool_call_count": 2,
+      "latency_seconds": 9.243
+    },
+    {
+      "id": 39,
+      "intent": "make it two",
+      "expected": {
+        "asks_clarifying_question": true
+      },
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "Your cart is currently empty! Would you like to search for some food to add?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 500,
+          "remaining_budget": 500,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 1
+      },
+      "passed_checks": 1,
+      "total_checks": 1,
+      "task_success": true,
+      "tool_call_count": 1,
+      "latency_seconds": 4.947
+    },
+    {
+      "id": 40,
+      "intent": "egg fried rice please",
+      "expected": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "failures": [],
+      "actual": {
+        "reply": "I'm sorry, but I couldn't find any restaurants offering egg fried rice in your area right now. Would you like to try something else like biryani, chicken dishes, or South Indian specialties?",
+        "order": null,
+        "checkout": {},
+        "cart": {
+          "cart_id": null,
+          "restaurant_id": null,
+          "items": [],
+          "total_quantity": 0,
+          "total_amount": 0,
+          "budget": 500,
+          "remaining_budget": 500,
+          "can_checkout": false,
+          "warnings": []
+        },
+        "tool_call_count": 3
+      },
+      "passed_checks": 2,
+      "total_checks": 2,
+      "task_success": true,
+      "tool_call_count": 3,
+      "latency_seconds": 67.797
+    }
+  ]
+}

@@ -11,5 +11,15 @@ class AddToCartRequest(BaseModel):
     quantity: int = Field(
         default=1,
         ge=1,
-        le=20
+        le=20,
+        strict=True
+    )
+
+
+class UpdateCartQuantityRequest(BaseModel):
+
+    quantity: int = Field(
+        ge=0,
+        le=20,
+        strict=True
     )

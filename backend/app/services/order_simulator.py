@@ -54,24 +54,44 @@ def calculate_order_status(order: Order) -> str:
 
 def get_order_timeline(order: Order) -> list:
 
-    elapsed = get_elapsed_seconds(order)
-
-    if order.cancelled_at is not None:
-
-        cancelled_at = normalize_datetime(
-            order.cancelled_at
-        )
-
-        created_at = normalize_datetime(
-            order.created_at
-        )
-
-        elapsed = max(
-            0,
-            int((cancelled_at - created_at).total_seconds())
-        )
-
     timeline = []
+
+    # Handle cancelled orders separately.
+    if order.status == OrderStatus.CANCELLED.value:
+
+        if order.cancelled_at is not None:
+            cancelled_at = normalize_datetime(order.cancelled_at)
+            created_at = normalize_datetime(order.created_at)
+
+            elapsed = max(
+                0,
+                int((cancelled_at - created_at).total_seconds())
+            )
+        else:
+            # If cancellation time is unavailable,
+            # do not assume that later stages were completed.
+            elapsed = 0
+
+        # Include only stages reached before cancellation.
+        for seconds, status in STATUS_TIMELINE:
+
+            if elapsed >= seconds:
+                timeline.append({
+                    "status": status,
+                    "after_seconds": seconds,
+                    "completed": True
+                })
+
+        # Add cancellation as the final completed event.
+        timeline.append({
+            "status": OrderStatus.CANCELLED.value,
+            "completed": True
+        })
+
+        return timeline
+
+    # Normal timeline for active or delivered orders.
+    elapsed = get_elapsed_seconds(order)
 
     for seconds, status in STATUS_TIMELINE:
 
@@ -79,13 +99,6 @@ def get_order_timeline(order: Order) -> list:
             "status": status,
             "after_seconds": seconds,
             "completed": elapsed >= seconds
-        })
-
-    if order.status == OrderStatus.CANCELLED.value:
-
-        timeline.append({
-            "status": OrderStatus.CANCELLED.value,
-            "completed": True
         })
 
     return timeline

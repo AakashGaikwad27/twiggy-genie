@@ -2,29 +2,44 @@ from app.models.dish import Dish
 from app.services.preferences import normalize_allergens
 
 
-def is_diet_compatible(dish: Dish, diet: str) -> bool:
+def is_diet_compatible(
+    dish: Dish,
+    diet: str
+) -> bool:
 
-    if diet == "jain":
+    normalized_diet = (
+        diet.strip().lower()
+        if isinstance(diet, str)
+        else ""
+    )
+
+    veg_type = (
+        dish.veg_type.strip().lower()
+        if isinstance(dish.veg_type, str)
+        else ""
+    )
+
+    if normalized_diet == "jain":
         return (
-            dish.veg_type == "veg"
-            and dish.jain_friendly
+            veg_type == "veg"
+            and dish.jain_friendly is True
         )
 
-    if diet == "veg":
-        return dish.veg_type == "veg"
+    if normalized_diet == "veg":
+        return veg_type == "veg"
 
-    if diet == "eggetarian":
-        return dish.veg_type in ("veg", "egg")
+    if normalized_diet == "eggetarian":
+        return veg_type in ("veg", "egg")
 
-    if diet == "nonveg":
-        return dish.veg_type in ("veg", "egg", "nonveg")
+    if normalized_diet == "nonveg":
+        return veg_type in ("veg", "egg", "nonveg")
 
     return False
 
 
 def get_allergen_conflicts(
     dish: Dish,
-    user_allergens: list[str]
+    user_allergens: list[str] | None
 ) -> list[str]:
 
     dish_allergens = set(
@@ -43,7 +58,7 @@ def get_allergen_conflicts(
 def is_dish_safe(
     dish: Dish,
     diet: str,
-    allergens: list[str]
+    allergens: list[str] | None
 ) -> bool:
 
     return (
