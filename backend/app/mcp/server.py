@@ -1,6 +1,7 @@
 from mcp.server.mcpserver import MCPServer
 from mcp.server.auth.settings import AuthSettings
 
+from app.config import settings
 from app.mcp.auth import TwiggyTokenVerifier
 
 
@@ -22,8 +23,8 @@ mcp = MCPServer(
     ),
     token_verifier=TwiggyTokenVerifier(),
     auth=AuthSettings(
-        issuer_url="http://localhost:8000",
-        resource_server_url="http://localhost:8000/mcp",
+        issuer_url=settings.BACKEND_URL,
+        resource_server_url=f"{settings.BACKEND_URL}/mcp",
         required_scopes=["commerce"],
         scopes_supported=["commerce"],
         validate_token_resource=False
