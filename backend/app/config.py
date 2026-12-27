@@ -20,7 +20,7 @@ class Settings(BaseSettings):
 
     GEMINI_API_KEY: str = ""
     FRONTEND_URL: str = "http://localhost:5173"
-    BACKEND_URL: str = "http://127.0.0.1:8000"
+    BACKEND_URL: str = "http://127.0.0.1:8000" 
 
     CONFIRMATION_EXPIRE_SECONDS: int = 300
     HIGH_VALUE_ORDER_THRESHOLD: int = 2000
