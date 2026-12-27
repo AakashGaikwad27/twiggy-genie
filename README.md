@@ -187,4 +187,243 @@ Orders can be cancelled during eligible early stages of the simulated delivery l
 
 ---
 
-## 💻 Local Installation
+## 💻 Local Installation and Setup
+
+### Prerequisites
+
+Install the following:
+
+- Python 3.10 or later
+- Node.js and npm
+- Git
+- A code editor such as VS Code
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/AakashGaikwad27/twiggy-genie.git
+cd twiggy-genie
+```
+
+### 2. Backend Setup
+
+Navigate to the backend directory:
+
+```bash
+cd backend
+```
+
+Create a virtual environment:
+
+**Windows:**
+
+```cmd
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+**Linux / macOS:**
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Configure environment variables using the provided `backend/.env.example` file.
+
+Create your local `.env` file inside the backend directory and configure the required values.
+
+Start the backend:
+
+```bash
+python -m uvicorn app.main:app --reload --port 8000
+```
+
+Backend URL:
+
+`http://127.0.0.1:8000`
+
+API documentation:
+
+`http://127.0.0.1:8000/docs`
+
+### 3. Frontend Setup
+
+Open another terminal:
+
+```bash
+cd frontend
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create a frontend `.env` file and configure:
+
+```env
+VITE_API_BASE_URL=http://127.0.0.1:8000
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open the frontend URL displayed in your terminal.
+
+---
+
+## ⚙️ Environment Configuration
+
+The backend environment configuration is documented in:
+
+`backend/.env.example`
+
+Important environment variables include:
+
+| Variable | Purpose |
+|---|---|
+| `APP_NAME` | Application name |
+| `APP_ENV` | Environment configuration |
+| `DATABASE_URL` | Database connection |
+| `JWT_SECRET_KEY` | JWT signing secret |
+| `JWT_ALGORITHM` | JWT algorithm |
+| `ACCESS_TOKEN_EXPIRE_MINUTES` | Token expiration |
+| `GEMINI_API_KEY` | Gemini API configuration |
+| `FRONTEND_URL` | Frontend origin |
+| `BACKEND_URL` | Backend base URL |
+| `CONFIRMATION_EXPIRE_SECONDS` | Order confirmation expiration |
+| `HIGH_VALUE_ORDER_THRESHOLD` | High-value order threshold |
+
+**Security Notice:**
+
+- Never commit actual `.env` files.
+- Never expose API keys, database credentials or JWT secrets.
+- Use strong production secrets.
+- Configure production environment variables through the hosting provider.
+
+---
+
+## 👤 Test Account and Authentication
+
+Users can register and authenticate through the application.
+
+**Registration:** Use the registration functionality available in the application.
+
+**Login:** Use the registered email address and password.
+
+For evaluation, use a dedicated demo account if one has been configured and verified. Do not use personal production credentials as public test credentials.
+
+Authentication is handled through JWT-based authorization.
+
+---
+
+## 🧪 Development and Production Verification
+
+The following functionality has been verified during development and production testing:
+
+- Restaurant and dish dataset imported.
+- User registration and authentication.
+- Restaurant discovery and menu retrieval.
+- Cart creation and management.
+- Budget validation.
+- Order preview generation.
+- MCP communication.
+- Order confirmation.
+- Order ID generation.
+- Order history retrieval.
+- Live frontend and backend deployment.
+- PostgreSQL production connectivity.
+- Complete production order successfully placed.
+- Confirmed order visible in My Orders.
+
+---
+
+## 📁 Repository Structure
+
+```text
+twiggy-genie/
+│
+├── backend/
+│   ├── app/
+│   │   ├── agent/
+│   │   ├── api/
+│   │   ├── mcp/
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── security/
+│   │   └── services/
+│   ├── tests/
+│   ├── .env.example
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+├── dataset/
+├── evals/
+├── AI_USAGE.md
+├── ARCHITECTURE.md
+├── README.md
+└── .gitignore
+```
+
+---
+
+## 🚀 Deployment Architecture
+
+The application is deployed using Render and Neon PostgreSQL.
+
+- React frontend hosted on Render.
+- FastAPI backend hosted on Render.
+- PostgreSQL database hosted on Neon.
+- MCP Streamable HTTP endpoint exposed through the backend.
+- Environment variables configured for production services.
+
+---
+
+## ⚠️ Known Limitations
+
+- Delivery tracking uses a simulator rather than a real delivery provider.
+- Real payment gateway integration is not implemented.
+- Real-time delivery partner integration is not implemented.
+- Further automated security, concurrency and end-to-end testing is recommended.
+- Production authentication and agent-level security should continue to be hardened.
+
+---
+
+## 🔮 Future Improvements
+
+- Real payment gateway integration.
+- Third-party delivery partner integration.
+- Advanced conversational cart editing.
+- Stronger prompt injection protection.
+- Expanded automated testing and evaluation.
+- Improved real-time order tracking.
+- Further production security hardening.
+
+---
+
+## 👨‍💻 Developer
+
+**Aakash Gaikwad**
+
+GitHub: https://github.com/AakashGaikwad27
+
+LinkedIn: https://www.linkedin.com/in/aakash-gaikwad-a7159b288
+
+---
+
+**Twiggy Genie – Making food discovery and ordering smarter with AI and MCP.**
