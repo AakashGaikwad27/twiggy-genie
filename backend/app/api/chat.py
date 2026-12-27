@@ -162,10 +162,7 @@ async def chat(
                 )
             )
 
-        logger.error(
-            "Chat processing failed: %s",
-            type(exc).__name__
-        )
+        logger.exception("Chat processing failed")
 
         raise HTTPException(
             status_code=500,
