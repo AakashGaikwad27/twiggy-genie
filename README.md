@@ -1,32 +1,79 @@
-# Twiggy Genie
+# 🍔 Twiggy Genie – AI-Powered Food Ordering Platform
 
-AI-powered food ordering platform using Model Context Protocol (MCP) and intelligent AI agents.
+An AI-powered food discovery and ordering platform built using **FastAPI, React, PostgreSQL, Gemini AI and Model Context Protocol (MCP)**.
 
-## Project Overview
+Twiggy Genie allows users to discover restaurants, explore menus, manage shopping carts, receive personalized food recommendations, place orders and track deliveries through an AI-powered conversational assistant.
 
-Twiggy Genie enables users to discover restaurants, explore menus, manage shopping carts, place orders and track deliveries through a conversational AI assistant.
+The platform incorporates dietary preferences, allergen validation, budget enforcement and explicit order confirmation to provide a safer and more personalized food ordering experience.
 
-The platform is designed to provide personalized food recommendations while respecting dietary preferences, food allergies, delivery requirements and user budgets.
+## 🌐 Live Application
 
-## Technology Stack
+- **Frontend:** https://twiggy-genie-frontend-zp32.onrender.com
+- **Backend API:** https://twiggy-genie-7cc4.onrender.com
+- **API Documentation:** https://twiggy-genie-7cc4.onrender.com/docs
+- **GitHub Repository:** https://github.com/AakashGaikwad27/twiggy-genie
 
-- Backend: Python, FastAPI
-- ORM: SQLAlchemy
-- Local Database: SQLite
-- Production Database: PostgreSQL (planned)
-- Authentication: JWT and Argon2
-- Frontend: React and Tailwind CSS (planned)
-- AI: Gemini (planned)
-- Protocol: Model Context Protocol (MCP)
+## ✨ Key Features
 
-## Dataset
+### AI Food Assistant
+- Conversational food discovery.
+- Restaurant and menu recommendations.
+- Personalized food suggestions.
+- MCP-powered commerce operations.
+
+### Restaurant Discovery
+- Search restaurants by location and cuisine.
+- Filter by price, rating and delivery time.
+- Browse restaurant menus.
+- Check dietary compatibility.
+
+### Smart Cart Management
+- Add and remove dishes.
+- User-specific shopping carts.
+- Quantity management.
+- Automatic budget validation.
+
+### Order Management
+- AI-generated order previews.
+- Expiring order confirmation tokens.
+- Explicit confirmation before placing orders.
+- Duplicate order prevention.
+- Order history.
+- Delivery tracking.
+- Eligible order cancellation.
+
+### Safety Features
+- Vegetarian, Jain, eggetarian and non-vegetarian dietary validation.
+- Allergen normalization and validation.
+- Budget enforcement.
+- Restaurant availability validation.
+- User-scoped cart and order access.
+- Confirmation requirements before order placement.
+
+## 🛠️ Technology Stack
+
+| Component | Technology |
+|---|---|
+| Backend | Python, FastAPI |
+| ORM | SQLAlchemy |
+| Frontend | React, Tailwind CSS |
+| Database | PostgreSQL (Neon) |
+| Local Database | SQLite |
+| Authentication | JWT |
+| Password Security | Argon2 |
+| AI Integration | Gemini |
+| AI Communication Protocol | Model Context Protocol (MCP) |
+| MCP Transport | Streamable HTTP |
+| Deployment | Render |
+| Version Control | Git and GitHub |
+
+## 📊 Dataset
 
 - 120 restaurants
 - 3,000 dishes
 - 6 supported cities
 
 ### Supported Cities
-
 - Hyderabad
 - Bengaluru
 - Mumbai
@@ -34,192 +81,121 @@ The platform is designed to provide personalized food recommendations while resp
 - Chennai
 - Pune
 
-## Development Progress
+## 🧠 Model Context Protocol (MCP)
 
-### Day 1 – 21 December 2026
+Twiggy Genie integrates MCP to connect AI agents with the platform's commerce functionality.
 
-- [x] Project initialization
-- [x] Backend environment setup
-- [x] Database configuration
-- [x] Restaurant and dish models
-- [x] Dataset seeding
-- [x] User registration
-- [x] User login
-- [x] JWT authentication
-- [x] User profile retrieval
-- [x] Evaluation token endpoint
+**Production MCP Endpoint:**
 
-### Day 2 – 22 December 2026
+`https://twiggy-genie-7cc4.onrender.com/mcp`
 
-- [x] User profile editing
-- [x] Allergen normalization
-- [x] Dietary preference validation
-- [x] Food safety validation
-- [x] Restaurant discovery
-- [x] Cuisine, price, rating and delivery ETA filtering
-- [x] Menu retrieval and compatibility filtering
-- [x] Distance and delivery ETA calculation
-- [x] User-specific cart management
-- [x] Cart budget enforcement
-- [x] Order preview
-- [x] Expiring confirmation tokens
-- [x] Explicit order confirmation
-- [x] Duplicate order prevention
-- [x] High-value order confirmation checks
-- [x] Delivery status simulator
-- [x] Order tracking
-- [x] Order cancellation
-- [x] REST API registration verification
-- [x] Python compilation verification
-- [x] Dependency integrity verification
+**Local MCP Endpoint:**
 
-## Commerce Backend
-
-The commerce backend provides the business logic required for the eight planned MCP tools.
-
-| Tool               | Backend Implementation | MCP Integration |
-| ------------------ | ---------------------- | --------------- |
-| search_restaurants | Implemented            | Pending         |
-| get_menu           | Implemented            | Pending         |
-| add_to_cart        | Implemented            | Pending         |
-| view_cart          | Implemented            | Pending         |
-| preview_order      | Implemented            | Pending         |
-| place_order        | Implemented            | Pending         |
-| track_order        | Implemented            | Pending         |
-| cancel_order       | Implemented            | Pending         |
-
-## REST API Endpoints
-
-| Method | Endpoint                              | Description                    |
-| ------ | ------------------------------------- | ------------------------------ |
-| GET    | /                                     | Application information        |
-| GET    | /api/health                           | Health check                   |
-| POST   | /api/auth/register                    | User registration              |
-| POST   | /api/auth/login                       | User login                     |
-| GET    | /api/auth/me                          | Retrieve user profile          |
-| PATCH  | /api/auth/me                          | Update user profile            |
-| POST   | /api/eval/token                       | Generate evaluation user token |
-| GET    | /api/restaurants/search               | Search restaurants             |
-| GET    | /api/restaurants/{restaurant_id}/menu | Retrieve restaurant menu       |
-| GET    | /api/cart                             | View shopping cart             |
-| POST   | /api/cart/add                         | Add item to cart               |
-| DELETE | /api/cart/items/{dish_id}             | Remove cart item               |
-| DELETE | /api/cart/clear                       | Clear shopping cart            |
-| POST   | /api/orders/preview                   | Generate order preview         |
-| POST   | /api/orders/place                     | Confirm and place order        |
-| GET    | /api/orders/{order_id}/track          | Track order                    |
-| POST   | /api/orders/{order_id}/cancel         | Cancel order                   |
-
-## Safety Guardrails
-
-- Vegetarian, Jain, eggetarian and non-vegetarian dietary validation
-- Food allergen normalization and validation
-- User budget enforcement
-- Closed restaurant ordering restrictions
-- User-scoped cart and order access
-- Expiring order confirmation tokens
-- Explicit confirmation before order placement
-- Additional confirmation for orders above ₹2,000
-- Single-use confirmation tokens
-- Cart and profile validation before checkout
-
-Agent-level safety enforcement and comprehensive security testing are pending.
-
-## Order Lifecycle
-
-PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY → DELIVERED
-
-Orders can be cancelled during eligible early stages of the simulated delivery lifecycle.
-
-Delivery tracking is simulated. Real payment processing and delivery integrations are outside the current implementation.
-
-## Development Verification
-
-- 120 restaurants imported successfully
-- 3,000 dishes imported successfully
-- Six supported cities verified
-- 17 REST API endpoints registered
-- Python compilation passed
-- Dependency integrity checks passed
-- Environment variables, virtual environment and local database excluded from Git
-- Local manual API testing performed
-
-## Upcoming Development
-
-- [ ] Remote MCP server
-- [ ] Streamable HTTP transport
-- [ ] MCP bearer-token authentication
-- [ ] Eight MCP tool integrations
-- [ ] Genie conversational AI agent
-- [ ] Multi-turn conversation management
-- [ ] Prompt injection protection
-- [ ] Agent-level confirmation enforcement
-- [ ] React frontend
-- [ ] Automated integration and security tests
-- [ ] Comprehensive user isolation testing
-- [ ] Concurrent order operation hardening
-- [ ] End-to-end evaluation suite
-- [ ] PostgreSQL integration
-- [ ] Production deployment
-- [ ] Final architecture documentation
-
-## Project Status
-
-Under active development as part of the AI Engineer Build Challenge.
-
-## Developer
-
-Aakash Gaikwad
-
-## MCP Server
-
-Twiggy Genie exposes an authenticated Streamable HTTP
-MCP endpoint at `/mcp`.
-
-### Technology
-
-- MCP Python SDK 2.4.0
-- Streamable HTTP transport
-- Stateless HTTP communication
-- JWT Bearer authentication
-- User-scoped commerce operations
+`http://127.0.0.1:8000/mcp`
 
 ### Available MCP Tools
 
-| Tool               | Purpose                                 |
-| ------------------ | --------------------------------------- |
-| search_restaurants | Discover compatible restaurants         |
-| get_menu           | Retrieve restaurant menus               |
-| add_to_cart        | Add dishes with safety validation       |
-| view_cart          | Retrieve the current user's cart        |
-| preview_order      | Generate an expiring order confirmation |
-| place_order        | Place an explicitly confirmed order     |
-| track_order        | Retrieve simulated delivery status      |
-| cancel_order       | Cancel eligible orders                  |
+| Tool | Purpose |
+|---|---|
+| search_restaurants | Discover compatible restaurants |
+| get_menu | Retrieve restaurant menus |
+| add_to_cart | Add dishes to the cart |
+| view_cart | Retrieve the user's cart |
+| preview_order | Generate an order preview |
+| place_order | Confirm and place an order |
+| track_order | Retrieve delivery status |
+| cancel_order | Cancel eligible orders |
 
-### Local MCP Endpoint
+MCP uses Streamable HTTP transport with JWT Bearer authentication and user-scoped commerce operations.
 
-http://127.0.0.1:8000/mcp
+## 🔄 Order Lifecycle
 
-### Integration Testing
+`PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY → DELIVERED`
 
-Start the backend:
+Orders can be cancelled during eligible early stages of the simulated delivery lifecycle.
 
-    python -m uvicorn app.main:app --port 8000
+**Note:** Delivery tracking is simulated. Real payment processing and third-party delivery integrations are outside the current implementation.
 
-From the backend directory, execute:
+## 🔐 Safety Guardrails
 
-    python tests/test_mcp_flow.py
+- Dietary preference validation.
+- Food allergen checks.
+- User budget enforcement.
+- Closed restaurant ordering restrictions.
+- User-scoped cart and order access.
+- Expiring confirmation tokens.
+- Single-use confirmation tokens.
+- Explicit order confirmation.
+- Additional confirmation for orders above ₹2,000.
+- Cart and profile validation before checkout.
 
-The integration script covers authentication, tool
-discovery, restaurant search, menu retrieval, cart
-management, order confirmation, order placement,
-tracking, cancellation and cross-user isolation.
+## 📡 REST API Endpoints
 
-### Known Limitations
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Application information |
+| GET | `/api/health` | Health check |
+| POST | `/api/auth/register` | User registration |
+| POST | `/api/auth/login` | User login |
+| GET | `/api/auth/me` | Retrieve user profile |
+| PATCH | `/api/auth/me` | Update user profile |
+| POST | `/api/eval/token` | Generate evaluation token |
+| GET | `/api/restaurants/search` | Search restaurants |
+| GET | `/api/restaurants/{restaurant_id}/menu` | Retrieve menu |
+| GET | `/api/cart` | View shopping cart |
+| POST | `/api/cart/add` | Add cart item |
+| DELETE | `/api/cart/items/{dish_id}` | Remove cart item |
+| DELETE | `/api/cart/clear` | Clear shopping cart |
+| POST | `/api/orders/preview` | Generate order preview |
+| POST | `/api/orders/place` | Place confirmed order |
+| GET | `/api/orders/{order_id}/track` | Track order |
+| POST | `/api/orders/{order_id}/cancel` | Cancel order |
 
-- Public deployment is pending.
-- Multi-turn cart editing requires additional support.
-- Human confirmation must be enforced by the Genie agent.
-- Production authentication configuration requires hardening.
-- Concurrent cart and order operations require further testing.
+## 🚀 Deployment Architecture
+
+The application is deployed using Render and Neon PostgreSQL.
+
+- React frontend hosted on Render.
+- FastAPI backend hosted on Render.
+- PostgreSQL database hosted on Neon.
+- MCP Streamable HTTP endpoint exposed through the backend.
+- Environment variables configured for production services.
+
+## 🧪 Development Verification
+
+The following functionality has been verified during development and production testing:
+
+- Restaurant and dish dataset imported.
+- User registration and authentication.
+- Restaurant discovery and menu retrieval.
+- Cart creation and management.
+- Budget validation.
+- Order preview generation.
+- MCP communication.
+- Order confirmation.
+- Order ID generation.
+- Order history retrieval.
+- Live frontend and backend deployment.
+- PostgreSQL production connectivity.
+
+A complete order was successfully placed through the deployed application and verified in the My Orders section.
+
+## ⚠️ Known Limitations
+
+- Delivery tracking uses a simulator rather than a real delivery provider.
+- Real payment gateway integration is not implemented.
+- Real-time delivery partner integration is not implemented.
+- Further automated security, concurrency and end-to-end testing is recommended.
+- Production authentication and agent-level security should continue to be hardened.
+
+## 👨‍💻 Developer
+
+**Aakash Gaikwad**
+
+GitHub: https://github.com/AakashGaikwad27
+
+LinkedIn: https://www.linkedin.com/in/aakash-gaikwad-a7159b288
+
+---
+
+*Twiggy Genie – Making food discovery and ordering smarter with AI and MCP.*
